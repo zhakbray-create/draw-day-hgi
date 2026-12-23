@@ -1,85 +1,4 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>draw day hgi</title>
-  <!-- Tailwind CSS via CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Inter -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-          },
-          boxShadow: {
-            soft: '0 10px 30px -10px rgba(15, 23, 42, 0.08)',
-          }
-        }
-      }
-    };
-  </script>
-  <style>
-    body {
-      font-family: 'Inter', sans-serif;
-      background-color: #f8fafc;
-      color: #0f172a;
-      -webkit-tap-highlight-color: transparent;
-      padding-bottom: env(safe-area-inset-bottom);
-      overflow-x: hidden;
-    }
-    .safe-top {
-      padding-top: env(safe-area-inset-top);
-    }
-    .ios-scroll {
-      -webkit-overflow-scrolling: touch;
-    }
-    ::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #f1f5f9;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #cbd5e1;
-      border-radius: 9999px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #94a3b8;
-    }
-    @keyframes popIn {
-      0% { transform: scale(0.96) translateY(6px); opacity: 0; }
-      100% { transform: scale(1) translateY(0); opacity: 1; }
-    }
-    .animate-pop-in {
-      animation: popIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-  </style>
-</head>
-<body class="min-h-screen flex flex-col bg-slate-50 text-slate-900 overflow-x-hidden">
-  <!-- Toast Notification -->
-  <div id="toast-container" class="fixed bottom-5 right-5 left-5 sm:left-auto z-50 flex flex-col gap-2 sm:max-w-xs w-auto pointer-events-none" style="bottom: calc(1.25rem + env(safe-area-inset-bottom));"></div>
-
-  <!-- Header -->
-  <header class="sticky top-0 z-30 bg-white/85 backdrop-blur-md border-b border-slate-200/80 safe-top">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
-      <!-- Brand -->
-      <div class="flex items-center gap-3 min-w-0">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-blue-600 flex items-center justify-center text-white shadow-sm shrink-0">
-          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="3" y="8" width="18" height="4" rx="1"/>
-            <path d="M12 8v13"/>
-            <path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/>
-            <path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/>
-          </svg>
-        </div>
-        <div class="min-w-0">
+<!-- ... existing code ... -->
           <div class="flex items-center gap-2">
             <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900 truncate">draw day hgi</h1>
             <span class="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200/70">
@@ -88,176 +7,7 @@
             </span>
           </div>
           <p class="text-[11px] sm:text-xs text-slate-500 truncate" id="header-wib-date">Memuat waktu WIB...</p>
-        </div>
-      </div>
-
-      <!-- Right Actions -->
-      <div class="flex items-center gap-2 shrink-0">
-        <button id="btn-open-admin" type="button"
-          class="inline-flex items-center justify-center gap-2 px-3.5 py-2 min-h-[44px] rounded-xl text-xs sm:text-sm font-semibold border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 transition active:scale-95 shadow-sm">
-          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-indigo-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
-            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
-          </svg>
-          <span>Admin</span>
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <!-- Main Content -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-8">
-
-    <!-- ==================== GUEST VIEW ==================== -->
-    <section id="view-user" class="space-y-5 sm:space-y-6">
-      <!-- Countdown Banner -->
-      <div class="bg-gradient-to-br from-indigo-600 via-indigo-600 to-blue-700 rounded-2xl p-4 sm:p-6 text-white shadow-soft relative overflow-hidden">
-        <div class="absolute -right-10 -top-10 w-44 h-44 rounded-full bg-white/10 blur-2xl pointer-events-none"></div>
-        <div class="absolute -left-8 -bottom-12 w-36 h-36 rounded-full bg-sky-300/20 blur-2xl pointer-events-none"></div>
-        <div class="relative flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div>
-            <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/15 backdrop-blur-sm text-[11px] font-semibold tracking-wide uppercase mb-2">
-              <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
-              </svg>
-              Reset Otomatis 00:00 WIB
-            </div>
-            <h2 class="text-xl sm:text-2xl font-bold tracking-tight">Hitung Mundur Reset Harian</h2>
-            <p class="text-indigo-100 text-xs sm:text-sm mt-1">Kombinasi kategori &amp; riwayat otomatis direset setiap jam 12 malam WIB.</p>
-          </div>
-          <!-- Timer Boxes -->
-          <div class="flex items-center justify-start sm:justify-end gap-2 shrink-0">
-            <div class="bg-white/15 backdrop-blur-md border border-white/20 rounded-xl px-3 py-2 text-center min-w-[54px] sm:min-w-[58px]">
-              <div id="cd-hours" class="text-lg sm:text-2xl font-extrabold tabular-nums leading-none">00</div>
-              <div class="text-[10px] uppercase tracking-wider text-indigo-100 mt-1">Jam</div>
-            </div>
-            <span class="text-lg sm:text-xl font-bold text-indigo-200">:</span>
-            <div class="bg-white/15 backdrop-blur-md border border-white/20 rounded-xl px-3 py-2 text-center min-w-[54px] sm:min-w-[58px]">
-              <div id="cd-minutes" class="text-lg sm:text-2xl font-extrabold tabular-nums leading-none">00</div>
-              <div class="text-[10px] uppercase tracking-wider text-indigo-100 mt-1">Menit</div>
-            </div>
-            <span class="text-lg sm:text-xl font-bold text-indigo-200">:</span>
-            <div class="bg-white/15 backdrop-blur-md border border-white/20 rounded-xl px-3 py-2 text-center min-w-[54px] sm:min-w-[58px]">
-              <div id="cd-seconds" class="text-lg sm:text-2xl font-extrabold tabular-nums leading-none">00</div>
-              <div class="text-[10px] uppercase tracking-wider text-indigo-100 mt-1">Detik</div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Main Workspace: Input & Info Presentase Hari Ini -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-start">
-        <!-- Left Column: Input Form -->
-        <div class="lg:col-span-5">
-          <form id="form-check-user-id" class="bg-white rounded-2xl p-4 sm:p-6 border border-slate-200/80 shadow-soft space-y-5">
-            <div class="flex items-start justify-between gap-3">
-              <div>
-                <h3 class="text-lg font-bold text-slate-900">check user id / day</h3>
-                <p class="text-xs text-slate-500 mt-0.5">Masukkan id hgi (hanya angka, maksimal 15 digit).</p>
-              </div>
-              <span class="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0">
-                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M15 8h2"/><path d="M15 12h2"/><path d="M7 16h10"/>
-                </svg>
-              </span>
-            </div>
-
-            <div>
-              <div class="flex items-center justify-between mb-1.5">
-                <label for="input-user-id" class="block text-xs font-semibold text-slate-700">user id</label>
-                <span id="id-digit-counter" class="text-[11px] font-medium text-slate-400 tabular-nums">0/15 digit</span>
-              </div>
-              <input id="input-user-id" type="text" inputmode="numeric" maxlength="15" autocomplete="off"
-                placeholder="Contoh: 1542120"
-                class="w-full px-4 py-3 min-h-[48px] rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500 text-base sm:text-lg font-bold text-indigo-700 tracking-wide tabular-nums transition" />
-              <p class="text-[11px] text-slate-500 mt-1.5">Hanya angka (0–9), maksimal 15 digit.</p>
-            </div>
-
-            <button id="btn-check-id" type="submit"
-              class="w-full py-3.5 px-6 min-h-[48px] rounded-xl bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-700 hover:to-blue-700 text-white font-bold text-sm sm:text-base shadow-lg shadow-indigo-500/25 hover:shadow-indigo-500/40 transition active:scale-[0.99] flex items-center justify-center gap-2">
-              <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
-              </svg>
-              <span>Cek Sekarang</span>
-            </button>
-          </form>
-        </div>
-
-        <!-- Right Column: info presentase hari ini -->
-        <div class="lg:col-span-7 bg-white rounded-2xl p-4 sm:p-6 border border-slate-200/80 shadow-soft">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-slate-100">
-            <div>
-              <h3 class="text-lg font-bold text-slate-900">info presentase hari ini</h3>
-              <p class="text-xs text-slate-500 mt-0.5">Jumlah dan pilihan kategori diacak otomatis per hari untuk setiap User ID.</p>
-            </div>
-            <span id="active-checked-badge" class="hidden self-start sm:self-auto px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200/70 text-xs font-bold tabular-nums">
-              ID: -
-            </span>
-          </div>
-
-          <!-- Placeholder before checking -->
-          <div id="info-empty-state" class="py-12 px-4 text-center">
-            <div class="w-14 h-14 rounded-2xl bg-indigo-50 text-indigo-500 flex items-center justify-center mx-auto mb-3">
-              <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/>
-              </svg>
-            </div>
-            <p class="text-sm font-semibold text-slate-700">Belum ada User ID yang dicek</p>
-            <p class="text-xs text-slate-500 mt-1 max-w-sm mx-auto">Masukkan id hgi pada kolom sebelah kiri lalu tekan <strong>Cek Sekarang</strong>.</p>
-          </div>
-
-          <!-- Results List -->
-          <div id="info-results-container" class="hidden pt-4 space-y-4">
-            <div id="info-results-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <!-- Populated by JS -->
-            </div>
-            <div class="pt-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11px] text-slate-500 border-t border-slate-100">
-              <span id="info-checked-timestamp">Dicek pada: - WIB</span>
-              <span id="info-category-summary" class="font-semibold text-indigo-600">- kategori muncul • Total 100%</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- History Table: check user id hari ini -->
-      <div class="bg-white rounded-2xl border border-slate-200/80 shadow-soft overflow-hidden">
-        <div class="p-4 sm:p-6 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div>
-            <h3 class="text-lg font-bold text-slate-900">check user id hari ini</h3>
-            <p class="text-xs text-slate-500 mt-0.5">Daftar User ID yang sudah dicek hari ini (WIB). Otomatis ter-reset saat jam 00:00 WIB.</p>
-          </div>
-          <span id="history-date-chip" class="self-start sm:self-auto px-3 py-1 rounded-full bg-slate-100 text-slate-600 text-xs font-semibold">
-            -
-          </span>
-        </div>
-        <div class="overflow-x-auto">
-          <table class="w-full text-left border-collapse">
-            <thead>
-              <tr class="bg-slate-50/80 text-slate-500 text-[11px] uppercase tracking-wider border-b border-slate-100">
-                <th class="py-3 px-4 sm:px-6 font-semibold">Waktu (WIB)</th>
-                <th class="py-3 px-4 font-semibold">User ID</th>
-                <th class="py-3 px-4 sm:px-6 font-semibold">jumlah game</th>
-              </tr>
-            </thead>
-            <tbody id="user-history-tbody" class="divide-y divide-slate-100 text-sm">
-              <!-- Populated by JS -->
-            </tbody>
-          </table>
-        </div>
-        <div id="user-history-empty" class="hidden py-12 px-4 text-center">
-          <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-3">
-            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
-            </svg>
-          </div>
-          <p class="text-sm font-semibold text-slate-700">Belum ada pengecekan hari ini</p>
-          <p class="text-xs text-slate-500 mt-1">Riwayat akan muncul setelah User ID dicek.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== ADMIN VIEW ==================== -->
-    <section id="view-admin" class="hidden space-y-5 sm:space-y-6">
+<!-- ... existing code ... -->
       <!-- Admin Header Card -->
       <div class="bg-white rounded-2xl p-4 sm:p-6 border border-slate-200/80 shadow-soft flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div class="flex items-center gap-3">
@@ -268,7 +18,7 @@
           </div>
           <div>
             <h2 class="text-xl font-extrabold text-slate-900 tracking-tight">Dashboard Admin — draw day hgi</h2>
-            <p class="text-xs sm:text-sm text-slate-500">Kelola Master Kategori. Sistem akan mengacak jumlah kategori dan persentasenya secara otomatis setiap hari.</p>
+            <p class="text-xs sm:text-sm text-slate-500">Kelola Master Kategori / Game. Perubahan tersimpan lokal di browser ini.</p>
           </div>
         </div>
         <div class="flex flex-wrap items-center gap-2">
@@ -285,139 +35,50 @@
 
       <!-- Admin Grid -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-start">
-        <!-- Left: Master Kategori -->
+        <!-- Left: Master Kategori / Game -->
         <div class="lg:col-span-8 bg-white rounded-2xl border border-slate-200/80 shadow-soft overflow-hidden">
           <div class="p-4 sm:p-6 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <h3 class="text-base sm:text-lg font-bold text-slate-900">Kelola Master Kategori</h3>
-              <p class="text-xs text-slate-500 mt-0.5">Tambahkan nama kategori dan pilih warnanya. Persentase &amp; jumlah tampil akan diacak otomatis oleh sistem.</p>
+              <h3 class="text-base sm:text-lg font-bold text-slate-900">Kelola Master Kategori / Game</h3>
+              <p class="text-xs text-slate-500 mt-0.5">Tambah nama game, ubah warna, atau hapus. Perubahan otomatis tersimpan.</p>
             </div>
             <button id="btn-add-item" type="button"
               class="self-start sm:self-auto inline-flex items-center justify-center gap-1.5 px-4 py-2.5 min-h-[44px] rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold transition active:scale-95 shadow-sm">
-              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
-              </svg>
-              Tambah Kategori
-            </button>
-          </div>
-
-          <div id="admin-item-list" class="divide-y divide-slate-100">
-            <!-- Populated by JS -->
-          </div>
-        </div>
-
-        <!-- Right: Security & Reset -->
-        <div class="lg:col-span-4 space-y-5">
-          <!-- Info Card -->
-          <div class="bg-indigo-50/70 rounded-2xl p-5 border border-indigo-200/70 space-y-2">
-            <h3 class="text-sm font-bold text-indigo-900">Cara Kerja Pengacakan</h3>
-            <p class="text-xs text-indigo-800 leading-relaxed">
-              Setiap hari, sistem memilih secara acak antara <strong>minimal 2 kategori</strong> hingga seluruh kategori yang ada di daftar ini berdasarkan kombinasi <strong>User ID + Tanggal WIB</strong>. Total persentase selalu pas <strong>100%</strong>.
-            </p>
-          </div>
-
-          <!-- Change PIN -->
-          <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-soft space-y-3">
-            <h3 class="text-base font-bold text-slate-900">Ganti PIN Admin</h3>
-            <input id="input-new-pin" type="password" placeholder="PIN baru (min. 4 karakter)"
-              class="w-full px-3.5 py-2.5 min-h-[44px] rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500 text-base sm:text-sm" />
-            <button id="btn-save-pin" type="button"
-              class="w-full py-2.5 min-h-[44px] rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold transition active:scale-95">
-              Simpan PIN Baru
-            </button>
-          </div>
-
-          <!-- Manual Reset -->
-          <div class="bg-rose-50/70 rounded-2xl p-4 sm:p-5 border border-rose-200/70 space-y-3">
-            <h3 class="text-base font-bold text-rose-900">Reset Riwayat Hari Ini</h3>
-            <p class="text-xs text-rose-700">Hapus seluruh riwayat check user id hari ini. Daftar Master Kategori tetap aman.</p>
-            <button id="btn-manual-reset" type="button"
-              class="w-full py-2.5 min-h-[44px] rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-semibold transition active:scale-95 shadow-sm">
-              Reset Riwayat Hari Ini
-            </button>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
+<!-- ... existing code ... -->
   <!-- Footer -->
   <footer class="border-t border-slate-200/80 bg-white mt-auto">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
       <span>© 2026 draw day hgi — Reset otomatis pukul 00:00 WIB.</span>
-      <span>Data tersimpan secara lokal di browser (localStorage).</span>
+      <span>Tersimpan secara lokal di browser.</span>
     </div>
   </footer>
-
-  <!-- ==================== MODAL: ADMIN LOGIN ==================== -->
-  <div id="modal-admin-login" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4 ios-scroll overflow-y-auto">
-    <div class="bg-white rounded-2xl max-w-sm w-full p-5 sm:p-6 shadow-2xl border border-slate-100 animate-pop-in max-h-[90vh] overflow-y-auto ios-scroll">
-      <div class="flex items-center justify-between mb-4">
-        <div class="flex items-center gap-2.5">
-          <div class="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
-            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
-            </svg>
-          </div>
-          <h3 class="text-lg font-bold text-slate-900">Login Admin</h3>
-        </div>
-        <button id="btn-close-login" type="button" class="p-2 min-w-[40px] min-h-[40px] flex items-center justify-center rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-600">
-          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
-          </svg>
-        </button>
-      </div>
-      <p class="text-xs text-slate-500 mb-4">Masukkan PIN Admin untuk mengelola Master Kategori.</p>
-      <form id="form-admin-login" class="space-y-4">
-        <div>
-          <input id="input-admin-pin" type="password" placeholder="Masukkan PIN" autocomplete="off"
-            class="w-full px-4 py-3 min-h-[48px] rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500 text-base" />
-          <p id="login-error-msg" class="text-xs text-rose-600 font-medium mt-1.5 hidden">PIN salah. Silakan coba lagi.</p>
-        </div>
-        <button type="submit"
-          class="w-full py-3 min-h-[48px] rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm transition active:scale-95">
-          Masuk Dashboard
-        </button>
-      </form>
-    </div>
-  </div>
-
-  <!-- ==================== MODAL: CONFIRM / INFO ==================== -->
-  <div id="modal-info" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4 ios-scroll overflow-y-auto">
-    <div class="bg-white rounded-2xl max-w-sm w-full p-5 sm:p-6 shadow-2xl border border-slate-100 animate-pop-in max-h-[90vh] overflow-y-auto ios-scroll">
-      <h3 id="info-modal-title" class="text-lg font-bold text-slate-900 mb-2">Informasi</h3>
-      <p id="info-modal-body" class="text-sm text-slate-600 mb-5 leading-relaxed"></p>
-      <div class="flex items-center justify-end gap-2">
-        <button id="btn-info-cancel" type="button" class="hidden px-4 py-2.5 min-h-[44px] rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-50 text-sm font-semibold">Batal</button>
-        <button id="btn-info-ok" type="button" class="px-4 py-2.5 min-h-[44px] rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold">Mengerti</button>
-      </div>
-    </div>
-  </div>
-
+<!-- ... existing code ... -->
+  <!-- ==================== APP SCRIPT (PURE LOCALSTORAGE) ==================== -->
   <script>
     /*************************************************************************
-     * KONFIGURASI & DEFAULT STATE
+     * 1. DAFTAR GAME BAWAAN (EDIT LANGSUNG DI SINI SEBELUM DEPLOY KE VERCEL)
      *************************************************************************/
     const STORAGE_KEYS = {
-      ITEMS: 'ddh_master_categories_v3',
-      HISTORY: 'ddh_history_v3',
-      LAST_DATE: 'ddh_last_wib_date_v3',
-      ADMIN_PIN: 'ddh_admin_pin_v3',
+      ITEMS: 'ddh_master_categories_v4',
+      HISTORY: 'ddh_history_v4',
+      LAST_DATE: 'ddh_last_wib_date_v4',
+      ADMIN_PIN: 'ddh_admin_pin_v4',
     };
 
-    const DEFAULT_ITEMS = [
+    const DEFAULT_CATEGORIES = [
       { id: 'c1', name: 'DUO FACAI BET 4M', color: '#f59e0b' },
       { id: 'c2', name: 'FAFA 2 BET MAX', color: '#10b981' },
       { id: 'c3', name: 'FAFA UTAMA BET 10M', color: '#3b82f6' },
       { id: 'c4', name: '777 ROOM', color: '#8b5cf6' },
       { id: 'c5', name: 'MAHJONG NAGA HITAM', color: '#ec4899' },
-      { id: 'c3', name: 'PANDA BET MAX', color: '#3b82f6' },
-      { id: 'c3', name: 'SETH STROMING', color: '#3b82f6' },
-      { id: 'c3', name: 'JIN JIBAOX BET 10M', color: '#3b82f6' },
-      { id: 'c3', name: 'SUN DISC BET 10M', color: '#3b82f6' },
-      { id: 'c3', name: '4 ROOM VIP BET MAX', color: '#3b82f6' }.
+      { id: 'c6', name: 'PANDA BET MAX', color: '#0ea5e9' },
+      { id: 'c7', name: 'SETH STROMING', color: '#14b8a6' },
+      { id: 'c8', name: 'JIN JIBAOX BET 10M', color: '#f97316' },
+      { id: 'c9', name: 'SUN DISC BET 10M', color: '#e11d48' },
+      { id: 'c10', name: '4 ROOM VIP BET MAX', color: '#6366f1' },
     ];
 
+    let activeDateKey = '';
     let state = {
       items: [],
       history: [],
@@ -427,7 +88,7 @@
     };
 
     /*************************************************************************
-     * HELPER WAKTU WIB (UTC+7)
+     * 2. HELPER WAKTU WIB (UTC+7)
      *************************************************************************/
     function getWIBDateParts() {
       const now = new Date();
@@ -449,24 +110,19 @@
       };
     }
 
-    function checkDailyAutoReset() {
-      const { dateKey } = getWIBDateParts();
-      const savedDate = localStorage.getItem(STORAGE_KEYS.LAST_DATE);
-      if (savedDate && savedDate !== dateKey) {
-        state.history = [];
+    function updateClockAndCountdown() {
+      const { dateObj, dateKey, displayDate, timeStr } = getWIBDateParts();
+
+      // Cek pergantian hari WIB (jam 00:00 WIB)
+      if (activeDateKey && activeDateKey !== dateKey) {
+        activeDateKey = dateKey;
         state.activeCheckedEntry = null;
+        state.history = [];
         localStorage.setItem(STORAGE_KEYS.HISTORY, JSON.stringify([]));
         localStorage.setItem(STORAGE_KEYS.LAST_DATE, dateKey);
-        showToast('Hari baru WIB! Riwayat check user id telah direset otomatis.', 'info');
         renderAll();
-      } else if (!savedDate) {
-        localStorage.setItem(STORAGE_KEYS.LAST_DATE, dateKey);
+        showToast('Hari baru WIB! Data riwayat otomatis direset.', 'info');
       }
-    }
-
-    function updateClockAndCountdown() {
-      checkDailyAutoReset();
-      const { dateObj, displayDate, timeStr } = getWIBDateParts();
 
       document.getElementById('header-wib-date').textContent = `${displayDate} • ${timeStr} WIB`;
       document.getElementById('history-date-chip').textContent = displayDate;
@@ -486,37 +142,43 @@
     }
 
     /*************************************************************************
-     * STORAGE LOAD & SAVE
+     * 3. LOAD & SAVE LOCALSTORAGE
      *************************************************************************/
     function loadState() {
       try {
         const saved = JSON.parse(localStorage.getItem(STORAGE_KEYS.ITEMS));
-        state.items = Array.isArray(saved) && saved.length > 0 ? saved : [...DEFAULT_ITEMS];
+        state.items = Array.isArray(saved) && saved.length > 0 ? saved : [...DEFAULT_CATEGORIES];
       } catch {
-        state.items = [...DEFAULT_ITEMS];
+        state.items = [...DEFAULT_CATEGORIES];
       }
 
-      try {
-        const savedHistory = JSON.parse(localStorage.getItem(STORAGE_KEYS.HISTORY));
-        state.history = Array.isArray(savedHistory) ? savedHistory : [];
-      } catch {
+      const { dateKey } = getWIBDateParts();
+      const savedDate = localStorage.getItem(STORAGE_KEYS.LAST_DATE);
+      if (savedDate && savedDate !== dateKey) {
         state.history = [];
+        localStorage.setItem(STORAGE_KEYS.HISTORY, JSON.stringify([]));
+        localStorage.setItem(STORAGE_KEYS.LAST_DATE, dateKey);
+      } else {
+        try {
+          const savedHistory = JSON.parse(localStorage.getItem(STORAGE_KEYS.HISTORY));
+          state.history = Array.isArray(savedHistory) ? savedHistory : [];
+        } catch {
+          state.history = [];
+        }
+        localStorage.setItem(STORAGE_KEYS.LAST_DATE, dateKey);
       }
 
       state.adminPin = localStorage.getItem(STORAGE_KEYS.ADMIN_PIN) || 'admin123';
-      checkDailyAutoReset();
+      renderAll();
     }
 
-    function saveItems() {
+    function saveMasterSettings() {
       localStorage.setItem(STORAGE_KEYS.ITEMS, JSON.stringify(state.items));
-    }
-
-    function saveHistory() {
-      localStorage.setItem(STORAGE_KEYS.HISTORY, JSON.stringify(state.history));
+      localStorage.setItem(STORAGE_KEYS.ADMIN_PIN, state.adminPin);
     }
 
     /*************************************************************************
-     * TOAST & MODAL HELPERS
+     * 4. TOAST & MODAL HELPERS
      *************************************************************************/
     function showToast(message, type = 'success') {
       const container = document.getElementById('toast-container');
@@ -557,7 +219,7 @@
     }
 
     /*************************************************************************
-     * SEEDED RANDOM (KONSISTEN PER USER ID + TANGGAL WIB)
+     * 5. SEEDED RANDOM (KONSISTEN PER USER ID + TANGGAL WIB)
      *************************************************************************/
     function hashString(str) {
       let h = 2166136261;
@@ -592,18 +254,18 @@
       const seed = hashString(`${userId}|${dateKey}|draw-day-hgi`);
       const rand = createSeededPRNG(seed);
 
-      // 1. Tentukan jumlah kategori secara acak (minimal 2 s.d. totalMaster)
+      // 1. Tentukan jumlah game secara acak (minimal 2 s.d. totalMaster)
       const minCount = Math.min(2, totalMaster);
       const count = minCount + Math.floor(rand() * (totalMaster - minCount + 1));
 
-      // 2. Acak urutan Master Kategori (Fisher-Yates seeded)
+      // 2. Acak urutan Master Kategori / Game (Fisher-Yates seeded)
       for (let i = master.length - 1; i > 0; i--) {
         const j = Math.floor(rand() * (i + 1));
         [master[i], master[j]] = [master[j], master[i]];
       }
       const selected = master.slice(0, count);
 
-      // 3. Beri nilai acak tiap kategori terpilih & normalisasi agar total pas 100%
+      // 3. Beri nilai acak tiap game terpilih & normalisasi agar total pas 100%
       const rawWeights = selected.map(() => 10 + Math.floor(rand() * 90));
       const sumWeights = rawWeights.reduce((acc, v) => acc + v, 0);
 
@@ -614,7 +276,6 @@
           pct = Math.max(0, 100 - running);
         } else {
           pct = Math.max(1, Math.round((rawWeights[idx] / sumWeights) * 100));
-          // Pastikan sisa kategori minimal dapat 1%
           const remainingSlots = selected.length - 1 - idx;
           if (running + pct > 100 - remainingSlots) {
             pct = 100 - remainingSlots - running;
@@ -630,7 +291,7 @@
     }
 
     /*************************************************************************
-     * HANDLER CHECK USER ID
+     * 6. HANDLER CHECK USER ID
      *************************************************************************/
     function handleCheckUserId(e) {
       e.preventDefault();
@@ -650,31 +311,29 @@
         return;
       }
 
-      const { timeStr } = getWIBDateParts();
+      const { dateKey, timeStr } = getWIBDateParts();
       const results = generatePercentagesForUserId(cleanedId);
 
-      // Cek apakah sudah pernah dicek hari ini agar tidak duplikat di riwayat
+      // Cek apakah User ID sudah ada di riwayat hari ini
       const existing = state.history.find((h) => h.userId === cleanedId);
       if (existing) {
-        existing.results = results;
-        state.activeCheckedEntry = existing;
-        saveHistory();
+        state.activeCheckedEntry = { ...existing, results };
         renderInfoResults();
-        renderHistory();
         showToast(`ID ${cleanedId} sudah dicek hari ini. Hasil tetap konsisten.`, 'info');
         return;
       }
 
-      const entry = {
-        id: Date.now(),
+      const newEntry = {
+        dateKey,
         time: timeStr,
         userId: cleanedId,
-        results,
+        gameCount: results.length,
+        createdAtMs: Date.now(),
       };
 
-      state.history.unshift(entry);
-      state.activeCheckedEntry = entry;
-      saveHistory();
+      state.activeCheckedEntry = { ...newEntry, results };
+      state.history.unshift(newEntry);
+      localStorage.setItem(STORAGE_KEYS.HISTORY, JSON.stringify(state.history));
 
       renderInfoResults();
       renderHistory();
@@ -687,7 +346,7 @@
     }
 
     /*************************************************************************
-     * RENDER UI
+     * 7. RENDER UI
      *************************************************************************/
     function renderInfoResults() {
       const emptyEl = document.getElementById('info-empty-state');
@@ -698,7 +357,7 @@
       const summaryEl = document.getElementById('info-category-summary');
 
       const entry = state.activeCheckedEntry;
-      if (!entry) {
+      if (!entry || !Array.isArray(entry.results)) {
         emptyEl.classList.remove('hidden');
         containerEl.classList.add('hidden');
         badgeEl.classList.add('hidden');
@@ -710,19 +369,19 @@
       badgeEl.classList.remove('hidden');
       badgeEl.textContent = `ID: ${entry.userId}`;
       tsEl.textContent = `Dicek pada: ${entry.time} WIB`;
-      summaryEl.textContent = `${entry.results.length} kategori muncul • Total 100%`;
+      summaryEl.textContent = `${entry.results.length} game muncul • Total 100%`;
 
       listEl.innerHTML = entry.results.map((r) => `
         <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/70 space-y-2.5 animate-pop-in">
           <div class="flex items-center justify-between gap-2">
             <div class="flex items-center gap-2 min-w-0">
-              <span class="w-3 h-3 rounded-full shrink-0" style="background:${r.color}"></span>
+              <span class="w-3 h-3 rounded-full shrink-0" style="background:${escapeHtml(r.color)}"></span>
               <span class="text-sm font-semibold text-slate-800 truncate">${escapeHtml(r.name)}</span>
             </div>
             <span class="text-base font-extrabold text-indigo-700 tabular-nums shrink-0">${r.pct}%</span>
           </div>
           <div class="w-full h-2.5 bg-white rounded-full overflow-hidden border border-slate-200/60">
-            <div class="h-full rounded-full transition-all duration-700 ease-out" style="width:${r.pct}%; background:${r.color}"></div>
+            <div class="h-full rounded-full transition-all duration-700 ease-out" style="width:${r.pct}%; background:${escapeHtml(r.color)}"></div>
           </div>
         </div>
       `).join('');
@@ -741,13 +400,13 @@
       userEmpty.classList.add('hidden');
       userTbody.innerHTML = state.history.map((h) => `
         <tr class="hover:bg-slate-50/70 transition">
-          <td class="py-3 px-4 sm:px-6 text-xs text-slate-500 tabular-nums whitespace-nowrap">${h.time}</td>
-          <td class="py-3 px-4 whitespace-nowrap">
+          <td class="py-3 px-4 sm:px-6 whitespace-nowrap">
             <span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 font-bold text-xs tabular-nums">${escapeHtml(h.userId)}</span>
           </td>
+          <td class="py-3 px-4 text-xs text-slate-500 tabular-nums whitespace-nowrap">${escapeHtml(h.time || '-')}</td>
           <td class="py-3 px-4 sm:px-6 whitespace-nowrap">
             <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-semibold text-xs">
-              ${(h.results || []).length} game
+              ${Number(h.gameCount || 0)} game
             </span>
           </td>
         </tr>
@@ -757,18 +416,18 @@
     function renderAdminItemList() {
       const container = document.getElementById('admin-item-list');
       if (state.items.length === 0) {
-        container.innerHTML = `<div class="p-8 text-center text-xs text-slate-400">Belum ada kategori. Klik tombol "Tambah Kategori" untuk memulai.</div>`;
+        container.innerHTML = `<div class="p-8 text-center text-xs text-slate-400">Belum ada game. Klik tombol "Tambah Game" untuk memulai.</div>`;
         return;
       }
 
       container.innerHTML = state.items.map((item, index) => `
-        <div class="p-4 sm:p-5 flex items-center gap-3 hover:bg-slate-50/50 transition" data-item-id="${item.id}">
-          <input type="color" value="${item.color}" data-action="color" data-index="${index}"
-            class="w-11 h-11 rounded-xl border border-slate-200 cursor-pointer bg-white p-0.5 shrink-0" title="Pilih warna kategori" />
-          <input type="text" value="${escapeHtml(item.name)}" data-action="name" data-index="${index}" placeholder="Nama kategori"
+        <div class="p-4 sm:p-5 flex items-center gap-3 hover:bg-slate-50/50 transition" data-item-id="${escapeHtml(item.id)}">
+          <input type="color" value="${escapeHtml(item.color)}" data-action="color" data-index="${index}"
+            class="w-11 h-11 rounded-xl border border-slate-200 cursor-pointer bg-white p-0.5 shrink-0" title="Pilih warna game" />
+          <input type="text" value="${escapeHtml(item.name)}" data-action="name" data-index="${index}" placeholder="Nama game / kategori"
             class="flex-1 min-w-0 px-3.5 py-2.5 min-h-[44px] rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500 text-base sm:text-sm font-semibold" />
           <button type="button" data-action="delete" data-index="${index}"
-            class="p-2.5 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl text-rose-500 hover:bg-rose-50 hover:text-rose-700 transition shrink-0" title="Hapus kategori">
+            class="p-2.5 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl text-rose-500 hover:bg-rose-50 hover:text-rose-700 transition shrink-0" title="Hapus game">
             <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/>
             </svg>
@@ -794,7 +453,7 @@
     }
 
     /*************************************************************************
-     * EVENT LISTENERS
+     * 8. EVENT LISTENERS
      *************************************************************************/
     function bindEvents() {
       const on = (id, event, handler) => {
@@ -802,24 +461,20 @@
         if (el) el.addEventListener(event, handler);
       };
 
-      // Validasi numeric only & max 15 digit
       on('input-user-id', 'input', (e) => {
         const cleaned = e.target.value.replace(/\D/g, '').slice(0, 15);
         if (e.target.value !== cleaned) e.target.value = cleaned;
         updateDigitCounter();
       });
 
-      // Form check user id
       on('form-check-user-id', 'submit', handleCheckUserId);
 
-      // Info modal buttons
       on('btn-info-cancel', 'click', closeInfoModal);
       on('btn-info-ok', 'click', () => {
         if (typeof infoModalCallback === 'function') infoModalCallback();
         closeInfoModal();
       });
 
-      // Open Admin modal / view
       on('btn-open-admin', 'click', () => {
         if (state.isAdminLoggedIn) {
           switchView('admin');
@@ -844,7 +499,6 @@
         }
       });
 
-      // Admin Login Submit
       on('form-admin-login', 'submit', (e) => {
         e.preventDefault();
         const entered = document.getElementById('input-admin-pin')?.value || '';
@@ -862,7 +516,6 @@
         }
       });
 
-      // Admin navigation
       on('btn-admin-back', 'click', () => switchView('user'));
       on('btn-admin-logout', 'click', () => {
         state.isAdminLoggedIn = false;
@@ -870,7 +523,6 @@
         showToast('Anda telah keluar dari mode Admin', 'info');
       });
 
-      // Admin Master Kategori edit
       on('admin-item-list', 'input', (e) => {
         const target = e.target;
         const action = target.dataset.action;
@@ -882,37 +534,32 @@
         } else if (action === 'color') {
           state.items[idx].color = target.value;
         }
-        saveItems();
+        saveMasterSettings();
       });
 
       on('admin-item-list', 'click', (e) => {
         const btn = e.target.closest('[data-action="delete"]');
         if (!btn) return;
-        if (state.items.length <= 2) {
-          showToast('Disarankan minimal ada 2 kategori!', 'warning');
-        }
         const idx = parseInt(btn.dataset.index, 10);
         state.items.splice(idx, 1);
-        saveItems();
+        saveMasterSettings();
         renderAdminItemList();
-        showToast('Kategori dihapus', 'info');
+        showToast('Game dihapus dari Master Kategori', 'info');
       });
 
-      // Add Category
       on('btn-add-item', 'click', () => {
         const colors = ['#0ea5e9', '#14b8a6', '#f97316', '#e11d48', '#6366f1', '#84cc16', '#a855f7'];
         const randColor = colors[Math.floor(Math.random() * colors.length)];
         state.items.push({
           id: 'c_' + Date.now(),
-          name: 'Kategori Baru',
+          name: 'Game Baru',
           color: randColor,
         });
-        saveItems();
+        saveMasterSettings();
         renderAdminItemList();
-        showToast('Kategori baru ditambahkan!', 'success');
+        showToast('Game baru ditambahkan!', 'success');
       });
 
-      // Change Admin PIN
       on('btn-save-pin', 'click', () => {
         const pinEl = document.getElementById('input-new-pin');
         const newPin = (pinEl?.value || '').trim();
@@ -921,26 +568,9 @@
           return;
         }
         state.adminPin = newPin;
-        localStorage.setItem(STORAGE_KEYS.ADMIN_PIN, newPin);
+        saveMasterSettings();
         if (pinEl) pinEl.value = '';
-        showToast('PIN Admin berhasil diganti!', 'success');
-      });
-
-      // Manual Reset Today's History
-      on('btn-manual-reset', 'click', () => {
-        openInfoModal({
-          title: 'Konfirmasi Reset Riwayat',
-          body: 'Yakin ingin menghapus seluruh riwayat check user id hari ini? Daftar Master Kategori tidak akan terhapus.',
-          okText: 'Ya, Reset Sekarang',
-          showCancel: true,
-          onConfirm: () => {
-            state.history = [];
-            state.activeCheckedEntry = null;
-            saveHistory();
-            renderAll();
-            showToast('Riwayat check user id hari ini berhasil direset.', 'success');
-          }
-        });
+        showToast('PIN Admin berhasil diperbarui!', 'success');
       });
     }
 
@@ -959,12 +589,12 @@
     }
 
     /*************************************************************************
-     * INIT
+     * 9. BOOTSTRAP
      *************************************************************************/
     window.addEventListener('load', () => {
-      loadState();
+      activeDateKey = getWIBDateParts().dateKey;
       bindEvents();
-      renderAll();
+      loadState();
       updateClockAndCountdown();
       setInterval(updateClockAndCountdown, 1000);
     });
